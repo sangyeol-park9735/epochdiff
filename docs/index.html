@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Epochdiff</title><style>
+:root{--ink:#1b2430;--soft:#5d6878;--line:#dfe4ea;--bg:#f6f8f7;--down:#b42318}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}main{max-width:980px;margin:0 auto;padding:48px 28px 80px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}p{max-width:66ch;margin:0 0 12px}h2{font-size:20px;margin:52px 0 12px}
+.lead{font-size:19px}.case{display:grid;grid-template-columns:250px 1fr;gap:22px;padding:20px 22px;margin:0 0 10px;background:#fff;border-radius:10px;color:inherit;text-decoration:none}
+.case:hover{box-shadow:inset 0 0 0 2px var(--ink)}.case:focus-visible{outline:3px solid #8fb6a6}.fall{font-size:21px;font-weight:600;color:var(--down);font-variant-numeric:tabular-nums}.fall i{font-style:normal;font-weight:400;color:var(--soft);font-size:16px}
+pre{background:#1b2430;color:#e9eef2;border-radius:10px;padding:18px 20px;overflow:auto;font-size:14px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}th{font-weight:500;color:var(--soft);font-size:14px}.n{text-align:right}a{color:#0b5d4a}
+@media(max-width:680px){.case{grid-template-columns:1fr;gap:6px}main{padding:28px 16px}}</style><main>
+<h1>Your incentive dropped. This is why.</h1>
+<p class="lead">Epochdiff takes two epochs of a Bittensor subnet and splits the change in one miner's incentive into named causes. The causes add up to the whole change.</p>
+<pre>pip install git+https://github.com/sangyeol-park9735/epochdiff
+epochdiff explain 1 182 --at 9786374 --html why.html</pre>
+<h2>Four real falls on mainnet</h2><a class="case" href="examples/sn1_uid182.html"><span class="fall">18.012% <i>to</i> 0.000%</span><span><b>UID 182, subnet 1</b><br>3 validators with 89% of the vote cut your score: from 32% of what each gives its top miner to 0%. Validator 252 alone holds 77%, so its score is the consensus. 5 others (11% of the vote) still rate you higher and are cut down to consensus.</span></a><a class="case" href="examples/sn51_uid7.html"><span class="fall">1.289% <i>to</i> 0.124%</span><span><b>UID 7, subnet 51</b><br>7 validators with 94% of the vote cut your score: from 1.5% of what each gives its top miner to 0.1%. Validator 3 alone holds 69%, so its score is the consensus. Validator 250 (6% of the vote) still rates you higher and is cut down to consensus.</span></a><a class="case" href="examples/sn19_uid93.html"><span class="fall">16.034% <i>to</i> 12.426%</span><span><b>UID 93, subnet 19</b><br>8 validators with 100% of the vote cut your score: from 68% of what each gives its top miner to 60%.</span></a><a class="case" href="examples/sn51_uid210.html"><span class="fall">3.313% <i>to</i> 2.635%</span><span><b>UID 210, subnet 51</b><br>7 validators with 94% of the vote cut your score: from 3.9% of what each gives its top miner to 3.1%. Validator 3 alone holds 69%, so its score is the consensus. Validator 250 (6% of the vote) still rates you higher and is cut down to consensus.</span></a>
+<h2>It gets the last digit right</h2>
+<p>An explanation is only as good as the sum behind it. Epochdiff repeats the chain's own fixed-point arithmetic, and we compared it with what the chain stored. The older run covers 122 subnets, because the public archive node limits how much history one user may read.</p>
+<table><tr><th>epochs in blocks</th><th class="n">subnets exact</th><th class="n">uids checked</th><th class="n">uids that differ</th></tr><tr><td>9,780,929 to 9,786,668</td><td class="n">142 of 142</td><td class="n">35,345</td><td class="n">0</td></tr><tr><td>9,730,529 to 9,735,999</td><td class="n">121 of 122</td><td class="n">29,280</td><td class="n">4</td></tr></table>
+<p style="margin-top:12px">The four differ by 1/65535 each, all on subnet 13.</p>
+<p style="margin-top:14px"><a href="https://github.com/sangyeol-park9735/epochdiff">Code, tests and method</a></p></main></html>
